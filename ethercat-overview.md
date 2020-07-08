@@ -4,7 +4,9 @@ This section provides a brief overview of MPLAB Harmony support for EtherCAT.
 ## Description
 This repository contains EtherCAT related firmware projects that demonstrates the capabilities of the [MPLAB Harmony 3](https://www.microchip.com/mplab/mplab-harmony) **FoE** (File Over EtherCAT) and EtherCAT Solution on **Distributed clock synchronous** communication for EVB_LAN925x_SAMD51. Every example application project describes its hardware setup, block diagram, requirements, hardware compatibility and operation. These applications can be used as the basis for full
  featured products.
+
 ![Ethercat Technology](images/EVB-LAN925x_Blocks.png)
+
 Prior to using this demonstration, it is recommended to review the MPLAB Harmony Release Notes for any known issues.
 
 The sample demonstration projects are available in the [ethercat/apps](https://github.com/Microchip-MPLAB-Harmony/ethercat/tree/master/apps) folder.
@@ -34,6 +36,7 @@ time stamp generation of events
   * FoE can be used to download and upload a file to an EtherCAT device. The protocol is similar to TFTP service. To enable FoE set the define “FOE_SUPPORTED“ to 1. The slave application has to implement and register the FoE callback functions
 
 EtherCAT Slave Controller Interface layer is designed for Microchip MCUs to communicate with LAN925x EtherCAT Slave controller. This EtherCAT framework is configured with the communication interfaces (QSPI ( SPI mode), GPIO). This communication Interface layer which will acts like bridge between EtherCAT Slave Stack Code (SSC) and Host peripherals to communicate with LAN925x. SSC Stack (generated from standard SSC tool) have feature to transfer the File over EtherCAT (FoE) for MCU firmware upgrade from TwinCAT tool.
+
 ![Ethercat Technology](images/EtherCAT_module_diagram.png)
 
 ## MPLAB Harmony EtherCAT Demonstrations

@@ -87,13 +87,13 @@ The csp, dev_packs, mhc and ethercat repositories should be cloned. The reposito
 The MPLAB Harmony 3 Content Manager is a part of the MPLAB Harmony Configurator (MHC). The MHC is available as a plugin extension to the MPLAB® X IDE and as a standalone Java application for use with other tool suites. The MHC is not automatically installed with MPLAB® X IDE. You will need to take additional steps to download and install it through Microchip Plugins Update Center:
 
 1. Open the MPLAB® X IDE and from the top-level menu, select to Tools > Plugins.
-    
+
     ![MPLABx Plugin Installation](images/mplabx_plugin.png)
 2. In the Plugins window, select the Available Plugins tab.
 3. Select MPLAB® Harmony Configurator 3 from the list of available plugins and click the Install button. The Plugin Installer opens.
 4. Click Next and review the License Agreement.
 5. Click Install when you are ready for the Plugin Installer to begin downloading the MHC plugin. When the MHC plugin download is complete, MPLAB® X IDE will ask to be restarted.
-   
+
     ![MPLABx Harmony3 Configurator Plugin Install](images/MplabHarmony3_install.png)
 
 6. Select Restart Now and click Finish. Upon restart, the plugin is installed.
@@ -114,11 +114,11 @@ The MPLAB Harmony 3 Content Manager is a part of the MPLAB Harmony Configurator 
 * From the MPLAB Harmony Content Manager, select the following packages: csp, dev_packs, ethercat and mhc, either from **Local Packages** ( if this is not a first time install) or from the **Remote Packages** and update all four packages.
 
 * **Local Package**
-    
+
     ![Local Package Selection](images/local_packages.png)
 
 * **Remote Packages**
-   
+
     ![Remote Packages selection](images/remote_package.png)
 
 * Remote Package Download Process
@@ -137,21 +137,21 @@ The MPLAB Harmony 3 Content Manager is a part of the MPLAB Harmony Configurator 
 2.	Install the SSC Tool on the control/management PC
 3.	Open the SSC Tool and navigate to File => New to create a New Project
 4.	Select Custom and then click Import
-    
+
     ![SSC Tool](images/ssc_import_configuration_file.png)
 
 5.	Import “Microchip-SAMD51-LAN925x-SSC_Config.xml” configuration file from < Harmony Directory >/ethercat/apps/ethercat_counter_foe_app/firmware/src/slave_stack. After importing this configuration file, the **Microchip - EtherCAT Slave Controller < Microchip >**  will appear in the custom field.
-    
-    ![SSC Tool](images/custom_sscFile_selected.png)
+
+    ![SSC Tool](images/Custom_SSCFile_selected.png)
 
     Select this and click OK. Click Yes to the next two prompts
 
     ![SSC Tool](images/ssc_import_configuration_file_2.png)
 
 6.	The driver **drv_lan9252.c** is required for this configuration and to select file , Click **yes**. In the SSC tool navigate to the **< Harmony Directory >/ethercat/apps/ethercat_counter_foe_app/firmware/src/config/sam_d51_lan9252_evb/driver/lan9252** directory to point to the **drv_lan9252.c** file and click Open. This will load the code.
-    
+
     ![SSC Tool](images/drv_lan9252_selection.png)
-    
+
 7.	Click on **Tools=>Application=>Import**  and select **sample_app.xlsx** application file from the path **< Harmony Directory >/ethercat/apps/ethercat_counter_foe_app/firmware/src/slave_stack** . Click OK to the next prompt
 
     ![SSC Tool](images/ssc_import_configuration_file_3.png)
@@ -195,13 +195,13 @@ Creating an EtherCAT project using MPLAB Harmony involves the following steps.
 2. Create a New Project by clicking the New Project icon ![Microchip Technology](images/01_btn_new_project.png) or by selecting **File > New Project**.
 
 3. In the New Project window select **32-Bit MPLAB® Harmony 3 Project** and click **Next**
-    
+
     ![Microchip Technology](images/02_new_project_step1.png)
 
     **Note:** The MPLAB® Harmony 3 Project will not be displayed if the MPLAB® Harmony 3 Configurator plug-in is not installed. It has to be installed before continuing with the next steps.
 
 4. In the **Framework Path**, enter the path of the folder that contains the downloaded MPLAB Harmony 3 repositories.
- 
+
     ![Microchip Technology](images/03_new_project_h3_location.png)
 
 5. In the Project Setting dialog window, fill in or select the information needed as follows:
@@ -219,14 +219,15 @@ Creating an EtherCAT project using MPLAB Harmony involves the following steps.
      * **Target Device**: ATSAMD51J19A ( This is for EVB_LAN9252_SAMD51 Hardware board)
 
     ![Microchip Technology](images/05_new_project_device_select.png)
+
     * Click **Finish**.
 
 7. If this is the first time that a Harmony 3 project is being created, a "Window Manager Selection Dialog" window will appear. Select "Standalone" or "Native" depending upon preference. The "Standalone" option opens MHC in a separate window. The "Native" option opens MHC as a window within MPLAB® X IDE.
-   
+
    ![Microchip Technology](images/06_new_project_step5.png)
 
 8. Click **Launch** in Configuration Database Setup dialog box. This will then launch MHC plugin.  
-    
+
     ![Microchip Technology](images/configuration_database_setup_launch.png)
 
 9. The different part of MHC plugin, after launch, are shown below. They are,
@@ -248,25 +249,26 @@ Creating an EtherCAT project using MPLAB Harmony involves the following steps.
     ![Microchip Technology](images/project_graph_ethercat_component.png)
 
 11. Add the **LAN 9252** driver to satisfy the **EtherCAT Unsatisfied Direct Dependency**. To find the satisfier, right click on Yellow button on the EtherCAT component and select LAN 9252 as shown in the figure below.
-    
+
     ![Microchip Technology](images/lan9252_component_selection.png)
 
     LAN9252 component is now added to the project graph.
-    
+
     ![Microchip Technology](images/lan9252_component_selection_1.png)
 12. Add **QSPI** SPI and **TC0** timer to statisfy the **LAN 9252** unsatisfied Direct Dependencies
-    
-    ![Microchip Technology](images/QSPI_and_TC0_Selection.png)
+
+    ![Microchip Technology](images/QSPI_and_TC0_selection.png)
+
     * As per the EVB_LAN9252_SAMD51 Hardware board configuration, the **QSPI** peripheral is selected. User can also select **SERCOM** as per the hardware configuration.
     * In the MHC **Configuration Options**, select the QSPI **Baudrate** as **15MHz** and **Data Length** as **8-bits transfer**. While updating these options, ensure to press enter for the option changes to be accepted.
 
     ![Microchip Technology](images/QSPI_baudrate_bit_configuration.png)
-    
+
     **NOTE** There is no configuration modification required for TC0 timer.  
 
 
 13. The LAN925x driver interrupt lines(IRQ, SYNC0 and SYNC1) can be interfaced to the ATSAMD51 microcontroller via the ATSAMD51 External Interrupt Controller (EIC) peripheral. Add the EIC peripheral to the project by selecting this from the **Available Components** window.
-    
+
     ![Microchip Technology](images/EIC_peripheral_selection.png)
 
 14. Click on the EtherCAT Stack in the Project Graph window. In the Configuration window,   
@@ -319,7 +321,7 @@ Creating an EtherCAT project using MPLAB Harmony involves the following steps.
     ![Microchip Technology](images/required_pin_configuration.png)
 
 18. Open **NVIC configuration** window from MHC→Tools. Set the QSPI Interrupt Priority Level to 2.
-    
+
     ![Microchip Technology](images/nvic_QSPI_priority_change.png)
 
 19. The application will use the default clock options. No changes are required in clock settings.
@@ -329,23 +331,23 @@ Creating an EtherCAT project using MPLAB Harmony involves the following steps.
 With the required components added and configured in the project, the project code can now be generated.
 
 1. Generate the code by clicking the **Generate Code** button (marked in red).
-    
+
     ![Microchip Technology](images/ethercat_demo_project_generation_1.png)
 
 2.  Click the **Save** button to save the generated configuration.
-    
+
     ![Microchip Technology](images/ethercat_demo_project_generation_2.png)
 
 3. Select the **Merge Strategy** as **USER ALL**. Refer to the MHC documentation for different merge strategy options. Then Click **Generate** button
-    
+
     ![Microchip Technology](images/ethercat_demo_project_generation_3.png)
 
 4. MHC will generate the code.
-    
+
     ![Microchip Technology](images/ethercat_demo_project_generation_4.png)
 
 5. Verify successful code generation by checking the **Project Explorer** tab in MPLAB X IDE.
-    
+
     ![Microchip Technology](images/ethercat_demo_project_generation_5.png)
 
 ### III. Application Coding
@@ -356,19 +358,19 @@ The MPLAB Harmony EtherCAT repository contains an EtherCAT demo application. The
 1. Copy the application files from **../h3/ethercat/apps/ethercat_counter_foe_app/firmware/src**.
 
     Copy the **app.c**, **app.h**, **main.c** and **ethercat_foe.ld** files. The **ethercat_foe.ld** - is an updated linker file which is used for FoE demonstration. **ROM_LENGTH** of the linker file is modified to 0x40000 for ATSAMD51J19A. The memory mapped for Bank A is from 0x00000 to 0x3FFFF and the memory mapped for Bank B is from 0x40000 to 0x7FFFF.
-    
+
     ![Microchip Technology](images/ethercat_application_modfication_1.png)
 
 2. Paste the copied files in **../h3/framework/ethercat/apps/ethercat_counter_foe_app/firmware/src**. This is the newly created project.
-    
+
     ![Microchip Technology](images/update_application_files_1.png)
 
 3. In MPLAB X IDE, add these files to the respective **Header Files** and **Source Files** of the MPLABx "ethercat_counter_foe_app" project.
-    
+
     ![Microchip Technology](images/addExisting_application_files.png)
 
 4. Add **ethercat_foe.ld** linker file to the MPLAB X project
-    
+
     ![Microchip Technology](images/addExisting_linker_files.png)
 
 ### IV. SSC Sample application Coding
@@ -377,23 +379,23 @@ The MPLAB Harmony EtherCAT repository already contains  EtherCAT Sample applicat
 1. Copy the sample application files from **../h3/ethercat/apps/ethercat_counter_foe_app/firmware/src**.
 
     Copy **sample_app.c**, **sample_app.h** and **sample_appObjects.h** files.
-    
-    ![Microchip Technology](images/ethercat_sample_App.png)
+
+    ![Microchip Technology](images/ethercat_sample_app.png)
 
     These are the above files which are already shared with EtherCAT **ethercat_counter_foe_app**  demo release.
 
 ### V. Build the Application
 1. Right Click on the Project in the MPLAB X ID Project explorer window and select the **Properties** option.
 2. Verify the **XC32** Compiler Toolchain version and set the **Connected Hardware Tool** to **ICD4** or **PICkit 3**. Press **Apply** button and then press **OK** button.
-    
+
     ![Microchip Technology](images/project_propoties_config.png)
 
 3. Build the application by clicking on the **Build Main Project**.
-    
+
     ![Microchip Technology](images/build_main_project.png)
 
 4.  Verify the build results for successful build.
-    
+
     ![Microchip Technology](images/verify_build_process.png)
 
 ### VI. Program the Application
@@ -405,11 +407,11 @@ The EVB_LAN925x_SAMD51 board can be programmed using the **ICD4** or **PICkit 3*
 2. Connect the ICD4 programmer to the computer.
 
 3. Program the application by clicking on the **Make and Program Device Main Project**  or the **Run Main Project**
-    
+
     ![Microchip Technology](images/run_main_project.png)
 
 4. Verify that the programming operation was successful.
-    
+
     ![Microchip Technology](images/successful_programming.png)
 
 ## **Running the demo application**
@@ -419,64 +421,65 @@ The EVB_LAN925x_SAMD51 board can be programmed using the **ICD4** or **PICkit 3*
 1. Copy the  newly generated **SAMD51_EtherCAT_Slave.xml** file from **< harmony-repo >/ethercat/slave_stack** directory to the **TwinCAT\3.1\Config\Io\EtherCAT** directory.
 
 2. In TwinCAT XAE, create a New Project **(File=>New=>Project)**. In the New Project Window, select the TwinCAT Projects option and then click OK
-    
+
     ![Application_Execute](images/twincat_new_project.png)
 
 3. Connect Port zero of the device to the EtherCAT master using a RJ45 Ethernet cable, and then power up the board. The Link/Act LED should be ON at Port zero when the cable is connected. If the Link/Act LED is not ON, this indicates that there is an issue with the connection or the cable.
 
 4. Expand the IO option in the TwinCAT XAE project window and right click on Devices. Select Scan.
-   
+
    ![Application_Execute](images/twincat_scan_new_devices.png)
 
 5. Click OK  if the TwinCAT network interface is selected  and continue scanning as shown in the below image.
-    
+
     ![Application_Execute](images/scanned_twincat_network_interface.png)
 
 6. Click OK to continue scanning  and Click Yes in the Scan for boxes prompt.
-    
+
     ![Application_Execute](images/device_confirmation_box.png)
 
 7. **EEPROM Programming** After a successful scan, click on Device 2 (EtherCAT) in the solution explorer window of the TwinCAT tool  and Click Online in the TwinCAT project window. Once this is done, highlight the Device, and it should read OP.
-    
+
     ![Application_Execute](images/twincat_eeprom_update.png)
 
 8. **Input Trigger configuration** - From I/O level on the Solution Explorer (left window), go to **Devices=>Device # (EtherCAT)=>Box 1 (SAMD51 EtherCAT Slave)=>Outputs** process data **mapping=>Trigger**.
 
 9. In the top center window, select Online tab. Click Write and then enter **1** in Decimal: field and click OK.
-    
+
     ![Application_Execute](images/twincat_start_trigger.png)
 
 10. **Output Counter Observation** - From I/O level on the Solution Explorer (left window), go to Devices=>Device # (EtherCAT)=>Box 1 (SAMD51 EtherCAT Slave)=>Inputs process data mapping=>Counter.
 
 11.	In the top center window, select Online tab. The counter should be incrementing.
-    
+
     ![Application_Execute](images/twincat_output_counter.png)
 
 12. **FoE (File over EtherCAT) Test Update** - Click on Box1, Select "Online" tab.
     Before FoE test **Curent state** and **Requested state** should be in **OP** mode.
-    
+
     ![Application_Execute](images/before_foe.png)
 
 13. For file download, change the mode from INIT to BOOT mode.
-    
+
     ![Application_Execute](images/init_to_boot_mode.png)
 
 14. After clicking **Download** button , select **BIN** file that need to be downloaded and configure the **Password** as per the **EtherCAT component password** configruation.
-   
-   ![Application_Execute](images/download_bin_file_using_foe.png)
+
+    ![Application_Execute](images/download_bin_file_using_foe.png)
 
     One can find the sample **BIN** files in **<harmony-repo>/ethercat/apps/ethercat_counter_foe_app/firmware/src/FoE_Hex_imagefiles** which can be used for the FoE verification.
 
-    **NOTE** - One can generate **BIN** file from the generated EtheCAT **HEX** image after configuring the **Project Properties->Conf:->Building->Execute This Line After Build** ${MP_CC_DIR}/xc32-objcopy" -I ihex -O binary "${DISTDIR}/${PROJECTNAME}.${IMAGE_TYPE}.hex" "${DISTDIR}/${PROJECTNAME}.${IMAGE_TYPE}.bin
-    
+     **NOTE** - One can generate **BIN** file from the generated EtheCAT **HEX** image after configuring the **Project Properties->Conf:->Building->Execute This Line After Build** ${MP_CC_DIR}/xc32-objcopy" -I ihex -O binary "${DISTDIR}/${PROJECTNAME}.${IMAGE_TYPE}.hex" "${DISTDIR}/${PROJECTNAME}.${IMAGE_TYPE}.bin
+
+
     ![Application_Execute](images/HextoBinFileConversion.png)
 
 15. The download process can be tracked as shown in the figure below-
-    
+
     ![Application_Execute](images/download_bin_file_is_is_process.png)
 
 16. After successful download, change the state from BOOT to INIT mode. This helps the application switch the bank from BANK B to BANK A and the newly downloaded firmware  will be executed from BANK A. The new application starts running from flash location 0x0.
-    
+
     ![Application_Execute](images/after_file_download_boot_to_init_mode.png)
 
 You have successfully created and tested your first EtherCAT Application
