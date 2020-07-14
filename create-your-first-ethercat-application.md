@@ -4,20 +4,20 @@
 This tutorial is a getting-started guide to creating a MPLAB® Harmony 3 based EtherCAT application project. The tutorial implements a simple EtherCAT application on a **EVB_LAN9252_SAMD51** microcontroller development board. It will guide you through the steps required to create a new EtherCAT application using MPLAB® Harmony 3 modules.
 
 The tutorial contains the following sections:
-* MPLAB Harmony Software Setup
+* MPLAB® Harmony Software Setup
 * Hardware Tools Setup
 * TwinCAT Initial Setup/Control PC Ethernet Interface Setup
-* MPLAB Harmony Repository Download
+* MPLAB® Harmony Repository Download
 * Slave Stack Code Generation
 * Creating a New EtherCAT Project
 * Running the demo application
 
 **Note** : This getting-started guide demonstrates the creation of a EtherCAT demo on the **EVB_LAN925x_SAMD51** board. These steps can be also be implemented on other development boards after implementing device/board specific configuration changes.
 
-**Note**: The MPLAB Harmony EtherCAT repository contains a EtherCAT FoE application production hex image in the **<Harmony Repo>/ethercat/apps/ethercat_counter_foe_app/firmware/production/sam_d51_lan9252_counter_foe_v3_0.hex**. This application can be programmed directly onto the board to validate the EtherCAT fucntionality without any source code. Browse to the Running the demo application section for instructions on executing the demo application.
+**Note**: The MPLAB® Harmony EtherCAT repository contains a EtherCAT FoE application production hex image in the **<Harmony Repo>/ethercat/apps/ethercat_counter_foe_app/firmware/production/sam_d51_lan9252_counter_foe_v3_0.hex**. This application can be programmed directly onto the board to validate the EtherCAT fucntionality without any source code. Browse to the Running the demo application section for instructions on executing the demo application.
 
-## **MPLAB Harmony Software Setup**
-The following MPLAB software components are a prerequisite for the rest of the steps in this tutorial. Please follow the download and installation instructions available at below links.
+## **MPLAB® Harmony Software Setup**
+The following MPLAB® software components are a prerequisite for the rest of the steps in this tutorial. Please follow the download and installation instructions available at below links.
 * [MPLAB® X Integrated Development Environment](https://www.microchip.com/mplab/mplab-x-ide)
 * [MPLAB® XC32/32++ C Compiler](https://www.microchip.com/mplab/compilers)
 * [MPLAB® Harmony Configurator](https://github.com/Microchip-MPLAB-Harmony/)
@@ -70,34 +70,35 @@ The following development boards can be used to develop EtherCAT applications fo
 
     ![TwinCAT manager](images/local_network_adapter_setting.png)
 
-## **MPLAB Harmony Repositories Installation**
+## **MPLAB® Harmony Repositories Installation**
 
-There are two options available for downloading/installing the MPLAB Harmony Software Repositories from github & gitee.
+There are two options available for downloading/installing the MPLAB® Harmony Software Repositories from github & gitee.
 
-The required repositories can be cloned from the github (or gitee) by using a local git client (such git bash). The MPLAB Harmony Repositories are available at the following links:
+The required repositories can be cloned from the github (or gitee) by using a local git client (such git bash). The MPLAB® Harmony Repositories are available at the following links:
 
  <https://github.com/Microchip-MPLAB-Harmony/>
 
  <https://gitee.com/Microchip-MPLAB-Harmony/>
 
-The csp, dev_packs, mhc and ethercat repositories should be cloned. The repositories can also be cloned (downloaded) or previously downloaded repositories can be updated by using the MPLAB Harmony 3 Content Manager. The following sections provide details on using the MPLAB Harmony 3 Content Manager to download the repositories.
+The csp, dev_packs, mhc and ethercat repositories should be cloned. The repositories can also be cloned (downloaded) or previously downloaded repositories can be updated by using the MPLAB® Harmony 3 Content Manager. The following sections provide details on using the MPLAB® Harmony 3 Content Manager to download the repositories.
 
 ### I. Plugin Installation
 
-The MPLAB Harmony 3 Content Manager is a part of the MPLAB Harmony Configurator (MHC). The MHC is available as a plugin extension to the MPLAB® X IDE and as a standalone Java application for use with other tool suites. The MHC is not automatically installed with MPLAB® X IDE. You will need to take additional steps to download and install it through Microchip Plugins Update Center:
+The MPLAB® Harmony 3 Content Manager is a part of the MPLAB® Harmony Configurator (MHC). The MHC is available as a plugin extension to the MPLAB® X IDE and as a standalone Java application for use with other tool suites. The MHC is not automatically installed with MPLAB® X IDE. You will need to take additional steps to download and install it through Microchip Plugins Update Center:
 
 1. Open the MPLAB® X IDE and from the top-level menu, select to Tools > Plugins.
 
-    ![MPLABx Plugin Installation](images/mplabx_plugin.png)
+    ![MPLAB® X Plugin Installation](images/mplabx_plugin.png)
+
 2. In the Plugins window, select the Available Plugins tab.
 3. Select MPLAB® Harmony Configurator 3 from the list of available plugins and click the Install button. The Plugin Installer opens.
 4. Click Next and review the License Agreement.
 5. Click Install when you are ready for the Plugin Installer to begin downloading the MHC plugin. When the MHC plugin download is complete, MPLAB® X IDE will ask to be restarted.
 
-    ![MPLABx Harmony3 Configurator Plugin Install](images/MplabHarmony3_install.png)
+    ![MPLAB® X Harmony3 Configurator Plugin Install](images/MplabHarmony3_install.png)
 
 6. Select Restart Now and click Finish. Upon restart, the plugin is installed.
-7. In the MPLAB X IDE main menu, click on **Tools > Embedded > mplab® Harmony 3 Content Manager** to start the Harmony 3 Content Manager.
+7. In the MPLAB® X IDE main menu, click on **Tools > Embedded > MPLAB® Harmony 3 Content Manager** to start the Harmony 3 Content Manager.
 
     ![Launch Content Manager](images/figure_1.2.png)
 
@@ -111,7 +112,7 @@ The MPLAB Harmony 3 Content Manager is a part of the MPLAB Harmony Configurator 
 
     ![Framework Installation Path](images/figure_1.3.png)
 
-* From the MPLAB Harmony Content Manager, select the following packages: csp, dev_packs, ethercat and mhc, either from **Local Packages** ( if this is not a first time install) or from the **Remote Packages** and update all four packages.
+* From the MPLAB® Harmony Content Manager, select the following packages: csp, dev_packs, ethercat and mhc, either from **Local Packages** ( if this is not a first time install) or from the **Remote Packages** and update all four packages.
 
 * **Local Package**
 
@@ -126,6 +127,7 @@ The MPLAB Harmony 3 Content Manager is a part of the MPLAB Harmony Configurator 
     ![Figure 1-8. Remote Package download process](images/remote_package_download_1.png)
 
 * When the repositories are downloaded successfully, this will show up in the Local packages section.
+
     ![Figure 1-9. Remote Package download completed](images/remote_packages_download_completed.png)
 
 ## **Slave Stack Code Generation**
@@ -180,7 +182,7 @@ The MPLAB Harmony 3 Content Manager is a part of the MPLAB Harmony Configurator 
 
 ## **Creating a New ETherCAT Project**
 
-Creating an EtherCAT project using MPLAB Harmony involves the following steps.
+Creating an EtherCAT project using MPLAB® Harmony involves the following steps.
 
 * MHC Configuration
 * Code Generation
@@ -200,7 +202,7 @@ Creating an EtherCAT project using MPLAB Harmony involves the following steps.
 
     **Note:** The MPLAB® Harmony 3 Project will not be displayed if the MPLAB® Harmony 3 Configurator plug-in is not installed. It has to be installed before continuing with the next steps.
 
-4. In the **Framework Path**, enter the path of the folder that contains the downloaded MPLAB Harmony 3 repositories.
+4. In the **Framework Path**, enter the path of the folder that contains the downloaded MPLAB® Harmony 3 repositories.
 
     ![Microchip Technology](images/03_new_project_h3_location.png)
 
@@ -346,7 +348,7 @@ With the required components added and configured in the project, the project co
 
     ![Microchip Technology](images/ethercat_demo_project_generation_4.png)
 
-5. Verify successful code generation by checking the **Project Explorer** tab in MPLAB X IDE.
+5. Verify successful code generation by checking the **Project Explorer** tab in MPLAB® X IDE.
 
     ![Microchip Technology](images/ethercat_demo_project_generation_5.png)
 
@@ -354,7 +356,7 @@ With the required components added and configured in the project, the project co
 
 At this point, the project will contain the MPLAB® Harmony components required for an EtherCAT application. The EtherCAT application files can now be added to the project.
 
-The MPLAB Harmony EtherCAT repository contains an EtherCAT demo application. The source files for which are available in **Harmony_Repo_Path/h3/ethercat/apps/ethercat_counter_foe_app/firmware/src**. This tutorial uses these already available source files to implement the application. Optionally, these application files can be created from scratch.
+The MPLAB® Harmony EtherCAT repository contains an EtherCAT demo application. The source files for which are available in **Harmony_Repo_Path/h3/ethercat/apps/ethercat_counter_foe_app/firmware/src**. This tutorial uses these already available source files to implement the application. Optionally, these application files can be created from scratch.
 1. Copy the application files from **../h3/ethercat/apps/ethercat_counter_foe_app/firmware/src**.
 
     Copy the **app.c**, **app.h**, **main.c** and **ethercat_foe.ld** files. The **ethercat_foe.ld** - is an updated linker file which is used for FoE demonstration. **ROM_LENGTH** of the linker file is modified to 0x40000 for ATSAMD51J19A. The memory mapped for Bank A is from 0x00000 to 0x3FFFF and the memory mapped for Bank B is from 0x40000 to 0x7FFFF.
@@ -365,16 +367,16 @@ The MPLAB Harmony EtherCAT repository contains an EtherCAT demo application. The
 
     ![Microchip Technology](images/update_application_files_1.png)
 
-3. In MPLAB X IDE, add these files to the respective **Header Files** and **Source Files** of the MPLABx "ethercat_counter_foe_app" project.
+3. In MPLAB® X IDE, add these files to the respective **Header Files** and **Source Files** of the MPLAB® X IDE "ethercat_counter_foe_app" project.
 
     ![Microchip Technology](images/addExisting_application_files.png)
 
-4. Add **ethercat_foe.ld** linker file to the MPLAB X project
+4. Add **ethercat_foe.ld** linker file to the MPLAB® X project
 
     ![Microchip Technology](images/addExisting_linker_files.png)
 
 ### IV. SSC Sample application Coding
-The MPLAB Harmony EtherCAT repository already contains  EtherCAT Sample application files. This tutorial uses these files. These are available at **Harmony_Repo_Path/h3/ethercat/apps/ethercat_counter_foe_app/firmware/src/slave_stack**.
+The MPLAB® Harmony EtherCAT repository already contains  EtherCAT Sample application files. This tutorial uses these files. These are available at **Harmony_Repo_Path/h3/ethercat/apps/ethercat_counter_foe_app/firmware/src/slave_stack**.
 
 1. Copy the sample application files from **../h3/ethercat/apps/ethercat_counter_foe_app/firmware/src**.
 
@@ -385,7 +387,7 @@ The MPLAB Harmony EtherCAT repository already contains  EtherCAT Sample applicat
     These are the above files which are already shared with EtherCAT **ethercat_counter_foe_app**  demo release.
 
 ### V. Build the Application
-1. Right Click on the Project in the MPLAB X ID Project explorer window and select the **Properties** option.
+1. Right Click on the Project in the MPLAB® X IDE Project explorer window and select the **Properties** option.
 2. Verify the **XC32** Compiler Toolchain version and set the **Connected Hardware Tool** to **ICD4** or **PICkit 3**. Press **Apply** button and then press **OK** button.
 
     ![Microchip Technology](images/project_propoties_config.png)
@@ -492,7 +494,7 @@ You have successfully created and tested your first EtherCAT Application
 3. [MPLAB® X IDE User’s Guide](https://www.microchip.com/mplab/mplab-x-ide) see Documentation section at bottom of the page.
     * [User’s Guide direct download](http://ww1.microchip.com/downloads/en/DeviceDoc/50002027D.pdf)
 
-4. [MPLAB Harmony 3 Wiki](https://github.com/Microchip-MPLAB-Harmony/Microchip-MPLAB-Harmony.github.io/wiki)
+4. [MPLAB® Harmony 3 Wiki](https://github.com/Microchip-MPLAB-Harmony/Microchip-MPLAB-Harmony.github.io/wiki)
 
 5. [MHC User’s Guide Wiki](https://github.com/Microchip-MPLAB-Harmony/mhc/wiki)
 

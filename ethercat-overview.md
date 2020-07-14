@@ -1,13 +1,13 @@
 # EtherCAT Overview
-This section provides a brief overview of MPLAB Harmony support for EtherCAT.
+This section provides a brief overview of MPLAB® Harmony support for EtherCAT.
 
 ## Description
-This repository contains EtherCAT related firmware projects that demonstrates the capabilities of the [MPLAB Harmony 3](https://www.microchip.com/mplab/mplab-harmony) **FoE** (File Over EtherCAT) and EtherCAT Solution on **Distributed clock synchronous** communication for EVB_LAN925x_SAMD51. Every example application project describes its hardware setup, block diagram, requirements, hardware compatibility and operation. These applications can be used as the basis for full
+This repository contains EtherCAT related firmware projects that demonstrates the capabilities of the [MPLAB® Harmony 3](https://www.microchip.com/mplab/mplab-harmony) **FoE** (File Over EtherCAT) and EtherCAT Solution on **Distributed clock synchronous** communication for EVB_LAN925x_SAMD51. Every example application project describes its hardware setup, block diagram, requirements, hardware compatibility and operation. These applications can be used as the basis for full
  featured products.
 
 ![Ethercat Technology](images/EVB-LAN925x_Blocks.png)
 
-Prior to using this demonstration, it is recommended to review the MPLAB Harmony Release Notes for any known issues.
+Prior to using this demonstration, it is recommended to review the MPLAB® Harmony Release Notes for any known issues.
 
 The sample demonstration projects are available in the [ethercat/apps](https://github.com/Microchip-MPLAB-Harmony/ethercat/tree/master/apps) folder.
 
@@ -19,9 +19,9 @@ The LAN9252  ethercat drivers are available in the **ethercat/driver** folder. E
 **Important!** This repository only contains files for EtherCAT applications, drivers and templates. Although you can build the applications contained  this repository, you will not be able to run MHC or regenerate code without other Harmony repositories. Please refer to the MPLAB Harmony Release Notes in the [ethercat/doc](https://github.com/Microchip-MPLAB-Harmony/ethercat/tree/master/doc) for information on other Harmony repositories required by the EtherCAT repository.
 
 ## Legal
-Please review the Software License Agreement (mplab_harmony_license.txt) prior to using MPLAB Harmony. It is the responsibility of the end-user to know and understand the software license agreement terms regarding  Microchip and third-party software that is provided in this installation. A copy of the agreement is available in the [ethercat/doc](https://github.com/Microchip-MPLAB-Harmony/ethercat/tree/master/doc) folder of your MPLAB Harmony installation.
+Please review the Software License Agreement (mplab_harmony_license.txt) prior to using MPLAB® Harmony. It is the responsibility of the end-user to know and understand the software license agreement terms regarding  Microchip and third-party software that is provided in this installation. A copy of the agreement is available in the [ethercat/doc](https://github.com/Microchip-MPLAB-Harmony/ethercat/tree/master/doc) folder of your MPLAB® Harmony installation.
 
-## MPLAB Harmony EtherCAT Stack Key Features
+## MPLAB® Harmony EtherCAT Stack Key Features
 * One Framework supporting different type of interfaces like QSPI ( with SPI mode),SERCOM4 across MCUs
 * The Slave Stack Code supports different modes of synchronization which are based on three physical
 signals: (PDI_)IRQ, Sync0 and Sync1
@@ -39,5 +39,5 @@ EtherCAT Slave Controller Interface layer is designed for Microchip MCUs to comm
 
 ![Ethercat Technology](images/EtherCAT_module_diagram.png)
 
-## MPLAB Harmony EtherCAT Demonstrations
+## MPLAB® Harmony EtherCAT Demonstrations
 See the [release notes](https://github.com/Microchip-MPLAB-Harmony/ethercat/blob/master/release_notes.md) for a complete list of the EtherCAT demonstrations that are part of this release.
