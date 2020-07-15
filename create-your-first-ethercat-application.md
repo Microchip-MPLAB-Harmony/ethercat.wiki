@@ -14,7 +14,7 @@ The tutorial contains the following sections:
 
 **Note** : This getting-started guide demonstrates the creation of a EtherCAT demo on the **EVB_LAN925x_SAMD51** board. These steps can be also be implemented on other development boards after implementing device/board specific configuration changes.
 
-**Note**: The MPLAB® Harmony EtherCAT repository contains a EtherCAT FoE application production hex image in the **<Harmony Repo>/ethercat/apps/ethercat_counter_foe_app/firmware/production/sam_d51_lan9252_counter_foe_v3_0.hex**. This application can be programmed directly onto the board to validate the EtherCAT fucntionality without any source code. Browse to the Running the demo application section for instructions on executing the demo application.
+**Note**: The MPLAB® Harmony EtherCAT repository contains a EtherCAT FoE application production hex image in the **<Harmony Repo>/ethercat/apps/ethercat_counter_foe_app/firmware/production/sam_d51_lan9252_counter_foe_v3_0.hex**. This application can be programmed directly onto the board to validate the EtherCAT functionality without any source code. Browse to the Running the demo application section for instructions on executing the demo application.
 
 ## **MPLAB® Harmony Software Setup**
 The following MPLAB® software components are a prerequisite for the rest of the steps in this tutorial. Please follow the download and installation instructions available at below links.
@@ -142,7 +142,7 @@ The MPLAB® Harmony 3 Content Manager is a part of the MPLAB® Harmony Configura
 
     ![SSC Tool](images/ssc_import_configuration_file.png)
 
-5.	Import “Microchip-SAMD51-LAN925x-SSC_Config.xml” configuration file from < Harmony Directory >/ethercat/apps/ethercat_counter_foe_app/firmware/src/slave_stack. After importing this configuration file, the **Microchip - EtherCAT Slave Controller < Microchip >**  will appear in the custom field.
+5.	Import “Microchip-SAMD51-LAN925x-SSC_Config.xml” configuration file from **< Harmony Directory >/ethercat/apps/ethercat_counter_foe_app/firmware/src/slave_stack**. After importing this configuration file, the **Microchip - EtherCAT Slave Controller < Microchip >**  will appear in the custom field.
 
     ![SSC Tool](images/Custom_SSCFile_selected.png)
 
@@ -176,7 +176,7 @@ The MPLAB® Harmony 3 Content Manager is a part of the MPLAB® Harmony Configura
     * SAMD51_EtherCAT_Slave (ESP): This is the SSC Tool project file.
     * SAMD51_EtherCAT_Slave (XML): This is the EtherCAT® slave information file that must be used as an input to the EtherCAT master tool to configure EtherCAT® slave controllers.
 
-10. The generated sample_app.c , does not have the counter, trigger configuration details and FoE read/write operations. So, the present **sample_app.c, sample_app.h, sample_appObject.h** can be updated from the location **< Harmony Directory >\ethercat\apps\ethercat_counter_foe_app\firmware\src\slave_stack.**
+10. The generated sample_app.c , does not have the counter, trigger configuration details and FoE read/write operations. So, the present **sample_app.c, sample_app.h, sample_appObject.h** can be updated from the location **< Harmony Directory >/ethercat/apps/ethercat_counter_foe_app/firmware/src/slave_stack**.
 
 
 
@@ -257,7 +257,7 @@ Creating an EtherCAT project using MPLAB® Harmony involves the following steps.
     LAN9252 component is now added to the project graph.
 
     ![Microchip Technology](images/lan9252_component_selection_1.png)
-12. Add **QSPI** SPI and **TC0** timer to statisfy the **LAN 9252** unsatisfied Direct Dependencies
+12. Add **QSPI** SPI and **TC0** timer to **LAN 9252** unsatisfied Direct Dependencies
 
     ![Microchip Technology](images/QSPI_and_TC0_selection.png)
 
@@ -312,7 +312,7 @@ Creating an EtherCAT project using MPLAB® Harmony involves the following steps.
     | QSPI_SCK          |  QSPI_SCK        |    PB10      |
     | SPI_CS            |   GPIO           |    PB11      |
 
-    * **PIN Configuration for EtherCAT External Interrupt Pins for the the device EVB_LAN925x_SAMD51**
+    * **PIN Configuration for EtherCAT External Interrupt Pins for EVB_LAN925x_SAMD51**
 
     | EIC Custom Name |   EIC Channel  |    Port Pin    |
     |-----------------|:--------------:|:--------------:|
@@ -465,7 +465,7 @@ The EVB_LAN925x_SAMD51 board can be programmed using the **ICD4** or **PICkit 3*
 
     ![Application_Execute](images/init_to_boot_mode.png)
 
-14. After clicking **Download** button , select **BIN** file that need to be downloaded and configure the **Password** as per the **EtherCAT component password** configruation.
+14. After clicking **Download** button , select **BIN** file that need to be downloaded and configure the **Password** as per the **EtherCAT component password** configuration.
 
     ![Application_Execute](images/download_bin_file_using_foe.png)
 
