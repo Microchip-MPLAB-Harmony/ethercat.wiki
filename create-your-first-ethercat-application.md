@@ -12,7 +12,7 @@ The tutorial contains the following sections:
 * Creating a New EtherCAT Project
 * Running the demo application
 
-**Note** : This getting-started guide demonstrates the creation of a EtherCAT demo on the **EVB_LAN925x_SAMD51** board. These steps can be also be implemented on other development boards after implementing device/board specific configuration changes.
+**Note** : This getting-started guide demonstrates the creation of a EtherCAT demo on the **EVB_LAN9252_SAMD51** board. These steps can be also be implemented on other development boards after implementing device/board specific configuration changes.
 
 **Note**: The MPLAB® Harmony EtherCAT repository contains a EtherCAT FoE application production hex image in the **<Harmony Repo>/ethercat/apps/ethercat_counter_foe_app/firmware/production/sam_d51_lan9252_counter_foe_v3_0.hex**. This application can be programmed directly onto the board to validate the EtherCAT functionality without any source code. Browse to the Running the demo application section for instructions on executing the demo application.
 
@@ -28,7 +28,7 @@ The following MPLAB® software components are a prerequisite for the rest of the
 
 The following development boards can be used to develop EtherCAT applications for the respective device family. The instructions in this guide are applicable to any of these development boards. Hardware settings are board dependent and may vary between boards.
 
- * [SAMD51 LAN925x EVB ( correct web link need to be added )](https://www.microchip.com/developmenttools/ProductDetails/EVB_LAN9252_SAMD51)
+ * [SAMD51 LAN9252 EVB ( correct web link need to be added )](https://www.microchip.com/developmenttools/ProductDetails/EVB_LAN9252_SAMD51)
 
 ## **TwinCAT Initial Setup/Control PC Ethernet Interface Setup**
 1.	On the management PC, download and Install on the TwinCAT 3 Engineering Full Setup at https://www.beckhoff.com/english.asp?download/tc3-download-xae.htm
@@ -161,7 +161,7 @@ The MPLAB® Harmony 3 Content Manager is a part of the MPLAB® Harmony Configura
 8.	Click on **Tools=>Create New Slave Files**. When prompted to save the project, save the project in the directory provided with name **SAMD51_EtherCAT_Slave.esp**.
     *  Click the Project drop-down menu in the tool bar and select Create New Slave Files. The pop-up windows open the newly slave file project ( SAMD51_EtherCAT_Slave.esp ),
 
-    ![SSC Tool](images/ssc_import_configuration_file_4.png)
+        ![SSC Tool](images/ssc_import_configuration_file_4.png)
 
     * Click the Start button to create a new project file, **Src** folder, and **ESI** file (Slave Information file) in the desired directory path.
 
@@ -208,7 +208,7 @@ Creating an EtherCAT project using MPLAB® Harmony involves the following steps.
 
 5. In the Project Setting dialog window, fill in or select the information needed as follows:
     * **Location**: First, create a "ethercat_counter_foe_app" folder in the location of your choice (for example, create the application project inside the 'h3\ethercat\apps' folder). Then enter the path in this field.
-    * **Folder**: Project Folder name. For example, **samd51_lan925x_evb**.
+    * **Folder**: Project Folder name. For example, **samd51_lan9252_evb**.
     * **Name**: Project Name i.e. **ethercat_counter_foe_app**.
     * **Path**: Selecting the above fields auto populates the **Path**.
 
@@ -257,6 +257,7 @@ Creating an EtherCAT project using MPLAB® Harmony involves the following steps.
     LAN9252 component is now added to the project graph.
 
     ![Microchip Technology](images/lan9252_component_selection_1.png)
+
 12. Add **QSPI** SPI and **TC0** timer to **LAN 9252** unsatisfied Direct Dependencies
 
     ![Microchip Technology](images/QSPI_and_TC0_selection.png)
@@ -264,12 +265,20 @@ Creating an EtherCAT project using MPLAB® Harmony involves the following steps.
     * As per the EVB_LAN9252_SAMD51 Hardware board configuration, the **QSPI** peripheral is selected. User can also select **SERCOM** as per the hardware configuration.
     * In the MHC **Configuration Options**, select the QSPI **Baudrate** as **15MHz** and **Data Length** as **8-bits transfer**. While updating these options, ensure to press enter for the option changes to be accepted.
 
-    ![Microchip Technology](images/QSPI_baudrate_bit_configuration.png)
+      ![Microchip Technology](images/QSPI_baudrate_bit_configuration.png)
 
-    **NOTE** There is no configuration modification required for TC0 timer.  
+    * The default Clock configuration is considered for TC0 timer.
+
+      ![Microchip Technology](images/clock_configuration_gclk1.png)
+
+    * TC0 timer interrupt is expected at **1 milliseconds** and this time is expected for SYNC0 and SYNC1 EtherCAT external interrupt handler processing. To generate 1 milliseconds timer period, the correct selection of **Counter Mode** and **Select Prescaler** are required. By default **GCLK_TC** points to the **GCLK Generator1** of the **Clock Configurator**, the 60MHz is the output clock frequency generated from **GCLK Generator1** and the 1 milliseconds of **Timer Period** is expected with this timer resolution **16.666nS**. The **counter mode** can be either 16-bit mode or 32-bit mode.
+
+      ![Microchip Technology](images/TC0_timer_configuration_1ms.png)
+
+    **NOTE** - For 120MHz output clock frequency for **GCLK Generator1** from **Clock Configurator** and this will help to generate 1 milliseconds, The **counter mode** is set to 32-bit mode.
 
 
-13. The LAN925x driver interrupt lines(IRQ, SYNC0 and SYNC1) can be interfaced to the ATSAMD51 microcontroller via the ATSAMD51 External Interrupt Controller (EIC) peripheral. Add the EIC peripheral to the project by selecting this from the **Available Components** window.
+13. The LAN9252 driver interrupt lines(IRQ, SYNC0 and SYNC1) can be interfaced to the ATSAMD51 microcontroller via the ATSAMD51 External Interrupt Controller (EIC) peripheral. Add the EIC peripheral to the project by selecting this from the **Available Components** window.
 
     ![Microchip Technology](images/EIC_peripheral_selection.png)
 
@@ -281,19 +290,19 @@ Creating an EtherCAT project using MPLAB® Harmony involves the following steps.
 
 15. Click on **LAN9252** component from the project graph and configure the objects from the configuration  options.
     * **EtherCAT Interrupt Priority Level** :- This is the range, equal to or more than this value, all the interrupts will be disabled during EtherCAT interrupt handler in process.
-    * Following table maps EtherCAT interrupt name with respective peripheral channel selection. **EIC interrupt handler and the SPI ship select Configuration for EVB_LAN925x_SAMD51**
+    * Following table maps EtherCAT interrupt name with respective peripheral channel selection. **EIC interrupt handler and the SPI ship select Configuration for EVB_LAN9252_SAMD51**
 
-    | Interrupt  Name   |   EIC Channel  |    
-    |-------------------|:--------------:|
-    | SYNC0  Interrupt  |  EIC_EXTINT0   |
-    | SYNC1  Interrupt  |  EIC_EXTINT1   |
-    | IRQ    Interrupt  |  EIC_EXTINT7   |
+        | Interrupt  Name   |   EIC Channel  |    
+        |-------------------|:--------------:|
+        | SYNC0  Interrupt  |  EIC_EXTINT0   |
+        | SYNC1  Interrupt  |  EIC_EXTINT1   |
+        | IRQ    Interrupt  |  EIC_EXTINT7   |
 
-    | Other Usage       |   Port Pin     |
-    |:-----------------:|:--------------:|
-    | SPI Chip Select   |  PORT RB11     |
+        | Other Usage       |   Port Pin     |
+        |:-----------------:|:--------------:|
+        | SPI Chip Select   |  PORT RB11     |
 
-    **NOTE** - As per the Microcontroller and LAN925x interrupt support,  EIC/GPIO/PIO pins can be selected for External event registration and event handler processing.
+    **NOTE** - As per the Microcontroller and LAN9252 interrupt support,  EIC/GPIO/PIO pins can be selected for External event registration and event handler processing.
 
     ![Microchip Technology](images/lan925x_configuration_option.png)
 
@@ -303,24 +312,24 @@ Creating an EtherCAT project using MPLAB® Harmony involves the following steps.
     ![Microchip Technology](images/eic_interrupt_enable.png)
 
 17. Go to MHC on the menu bar and select Tools=>Pin configuration. Update the pin settings as shown in the table below:
- 	* **QSPI PIN Configuration for EVB_LAN925x_SAMD51**
+ 	* **QSPI PIN Configuration for EVB_LAN9252_SAMD51**
 
-    | QSPI Custom Name  |   Function       | PORT PIN ID  |
-    |:-----------------:|:----------------:|:------------:|
-    | QSPI_MOSI         |  QSPI_DATA0      |    PA08      |
-    | QSPI_MISO         |  QSPI_DATA1      |    PA09      |
-    | QSPI_SCK          |  QSPI_SCK        |    PB10      |
-    | SPI_CS            |   GPIO           |    PB11      |
+        | QSPI Custom Name  |   Function       | PORT PIN ID  |
+        |:-----------------:|:----------------:|:------------:|
+        | QSPI_MOSI         |  QSPI_DATA0      |    PA08      |
+        | QSPI_MISO         |  QSPI_DATA1      |    PA09      |
+        | QSPI_SCK          |  QSPI_SCK        |    PB10      |
+        | SPI_CS            |   GPIO           |    PB11      |
 
-    * **PIN Configuration for EtherCAT External Interrupt Pins for EVB_LAN925x_SAMD51**
+    * **PIN Configuration for EtherCAT External Interrupt Pins for EVB_LAN9252_SAMD51**
 
-    | EIC Custom Name |   EIC Channel  |    Port Pin    |
-    |-----------------|:--------------:|:--------------:|
-    | EIC_EXTINT0     |  EIC_EXTINT0   |   PORT  PB16   |
-    | EIC_EXTINT1     |  EIC_EXTINT1   |   PORT  PB17   |
-    | EIC_EXTINT7     |  EIC_EXTINT7   |   PORT  PB23   |
+        | EIC Custom Name |   EIC Channel  |    Port Pin    |
+        |-----------------|:--------------:|:--------------:|
+        | EIC_EXTINT0     |  EIC_EXTINT0   |   PORT  PB16   |
+        | EIC_EXTINT1     |  EIC_EXTINT1   |   PORT  PB17   |
+        | EIC_EXTINT7     |  EIC_EXTINT7   |   PORT  PB23   |
 
-    ![Microchip Technology](images/required_pin_configuration.png)
+        ![Microchip Technology](images/required_pin_configuration.png)
 
 18. Open **NVIC configuration** window from MHC→Tools. Set the QSPI Interrupt Priority Level to 2.
 
@@ -402,7 +411,7 @@ The MPLAB® Harmony EtherCAT repository already contains  EtherCAT Sample applic
 
 ### VI. Program the Application
 Now, the project is ready to be programmed on the hardware board. Refer to the hardware user-guide to see the different programming options supported.
-The EVB_LAN925x_SAMD51 board can be programmed using the **ICD4** or **PICkit 3** or **Atmel ICE**.
+The EVB_LAN9252_SAMD51 board can be programmed using the **ICD4** or **PICkit 3** or **Atmel ICE**.
 
 1. Connect a micro-USB cable from computer to the **DEBUG USB** port to power the board.
 
@@ -418,7 +427,7 @@ The EVB_LAN925x_SAMD51 board can be programmed using the **ICD4** or **PICkit 3*
 
 ## **Running the demo application**
 
-### I. TwinCAT Master and LAN925x communication
+### I. TwinCAT Master and LAN9252 communication
 
 1. Copy the  newly generated **SAMD51_EtherCAT_Slave.xml** file from **< harmony-repo >/ethercat/slave_stack** directory to the **TwinCAT\3.1\Config\Io\EtherCAT** directory.
 
